@@ -3343,3 +3343,36 @@ html[data-theme="dark"] body.presentations-page
 .sitewide-visit-counter h3 i { margin-right: 5px; }
 .sitewide-visit-counter .sitewide-count { font-size: 1.42rem; font-weight: 850; color: var(--text); margin: .3rem 0 0; font-variant-numeric: tabular-nums; }
 .sitewide-visit-counter .sitewide-note { font-size: .68rem; line-height: 1.5; margin: .25rem 0 0; color: var(--muted); }
+
+/* Thesis links (CV and About pages): ProQuest and Tulane University Libraries badges. */
+.thesis-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.thesis-links a.thesis-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 13px 6px 9px; border-radius: 10px;
+  border: 1px solid var(--cvx-line, var(--border));
+  background: var(--cvx-paper, var(--bg-alt));
+  color: var(--cvx-ink, var(--text));
+  font-size: .78rem; font-weight: 700; line-height: 1.2; font-style: normal;
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.thesis-links a.thesis-badge:hover,
+.thesis-links a.thesis-badge:focus-visible {
+  border-color: var(--cvx-accent, var(--accent));
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .10);
+  transform: translateY(-1px);
+}
+.thesis-links .thesis-badge small {
+  display: block; font-size: .64rem; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--cvx-muted, var(--muted));
+}
+.thesis-links .thesis-badge img { height: 24px; width: auto; flex: none; }
+.thesis-links .thesis-badge > i { font-size: 1.15rem; width: 18px; text-align: center; color: var(--cvx-accent, var(--accent)); flex: none; }
+.thesis-links .thesis-badge .thesis-ext { font-size: .62rem; opacity: .55; margin-left: 2px; }
+/* ProQuest badge: official logo (loaded from ProQuest), text label if the image cannot load. */
+.thesis-links .thesis-pq-body { display: flex; flex-direction: column; gap: 4px; }
+.thesis-links .thesis-badge img.thesis-pq-logo { display: block; height: 16px; width: auto; max-width: 190px; }
+.thesis-links .thesis-badge small.thesis-pq-fallback { display: none; }
+.thesis-links .thesis-pq.no-logo img.thesis-pq-logo { display: none; }
+.thesis-links .thesis-pq.no-logo small.thesis-pq-fallback { display: block; }
+[data-theme="dark"] .thesis-links .thesis-badge img.thesis-pq-logo { background: #fff; padding: 3px 6px; border-radius: 5px; box-sizing: content-box; }
