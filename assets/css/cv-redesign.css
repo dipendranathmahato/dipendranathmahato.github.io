@@ -256,3 +256,14 @@ html[data-theme="dark"] .cvx-career-dot{color:#14204e}
     opacity: 0.08;
     pointer-events: none;
 }
+
+/* Accepted / published papers get a filled status badge */
+.cvx-state.is-accepted {
+    background: var(--cvx-accent);
+    border-color: var(--cvx-accent);
+    color: var(--cvx-raised);
+}
+
+.cvx-pub-venue {
+    font-style: italic;
+}
