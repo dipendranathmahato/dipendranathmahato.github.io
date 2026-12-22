@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>POST TITLE | Dipendranath Mahato</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ONE-SENTENCE SUMMARY" />
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/academicons/css/academicons.min.css" />
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../assets/css/blog.css?v=20261222" />
+
+</head>
+<body>
+  <div class="page">
+    <!-- ================= HEADER / NAV ================= -->
+    <header class="top-nav" data-shared-template="header"></header>
+
+    <!-- ================= LAYOUT ================= -->
+    <main class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" data-shared-template="sidebar"></aside>
+
+
+      <section class="main blog-page" aria-labelledby="post-title">
+        <div class="blog-shell">
+          <a class="post-back" href="../../blogs.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All blogs</a>
+          <article class="post" aria-labelledby="post-title">
+            <div class="post-inner">
+              <header class="post-head">
+                <h1 id="post-title">POST TITLE</h1>
+                <p class="post-meta">By Dipendranath Mahato, <time datetime="YYYY-MM-DD">MONTH DAY, YEAR</time>.</p>
+              </header>
+
+              <div class="post-intro">
+                <p class="post-lead">OPENING PARAGRAPH, set slightly larger.</p>
+                <p>Next paragraph. Math works too: \(I^{(m)} \subseteq I^r\).</p>
+              </div>
+
+              <!-- Copy this section as often as needed. Leave post-date empty if the section has no date. -->
+              <section class="post-part">
+                <div class="post-date">MONTH YEAR</div>
+                <div>
+                  <h2>SECTION HEADING</h2>
+                  <p>Text.</p>
+                  <h3>Smaller heading</h3>
+                  <p>Text.</p>
+                </div>
+              </section>
+
+              <!-- Optional closing note. Delete it if you do not need it. -->
+              <aside class="post-note" aria-labelledby="note-title">
+                <h2 id="note-title">NOTE HEADING</h2>
+                <p>Text.</p>
+              </aside>
+            </div>
+          </article>
+          <a class="post-back" href="../../blogs.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All blogs</a>
+        </div>
+      <div class="footer" data-shared-template="footer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="../../assets/js/site-template.js?v=2f53293d857a"></script>
+  <script>
+  // ----- Footer year -----
+  const yearSpan = document.getElementById("year");
+  if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+  }
+
+  // ----- Mobile hamburger toggle -----
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks  = document.querySelector('.top-nav-links');
+
+  function closeMobileMenu() {
+    if (!navLinks) return;
+    navLinks.classList.remove('open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  if (navToggle && navLinks) {
+    // keep aria in sync (nice for accessibility)
+    navToggle.setAttribute('aria-expanded', 'false');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // close when clicking a link
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.tagName.toLowerCase() === 'a') closeMobileMenu();
+    });
+
+    // ✅ close while scrolling / swiping
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      if (!navLinks.classList.contains('open')) return;
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 8) closeMobileMenu(); // small threshold prevents jitter-close
+      lastY = y;
+    }, { passive: true });
+
+    // iOS/Android sometimes scroll via touchmove before scroll fires
+    window.addEventListener('touchmove', () => {
+      if (navLinks.classList.contains('open')) closeMobileMenu();
+    }, { passive: true });
+  }
+
+  // ----- "More" dropdown click toggle (desktop; CSS flattens on mobile) -----
+  const dropdown = document.querySelector('.dropdown');
+  const dropbtn  = dropdown ? dropdown.querySelector('.dropbtn') : null;
+
+  if (dropbtn) {
+    dropbtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropdown.classList.toggle('dropdown-open');
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (dropdown && !dropdown.contains(event.target)) {
+      dropdown.classList.remove('dropdown-open');
+    }
+  });
+
+  // ----- DARK MODE TOGGLE -----
+  const root        = document.documentElement; // <html>
+  const themeToggle = document.querySelector('.theme-toggle');
+  const THEME_KEY   = 'dm-theme';
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+
+    if (!themeToggle) return;
+
+    const icon  = themeToggle.querySelector('i');
+    const label = themeToggle.querySelector('span');
+
+    if (theme === 'dark') {
+      if (icon) icon.className = 'fa-solid fa-sun';
+      if (label) label.textContent = 'Light';
+    } else {
+      if (icon) icon.className = 'fa-solid fa-moon';
+      if (label) label.textContent = 'Dark';
+    }
+  }
+
+  // Initial theme (from localStorage or default "light")
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+    ? savedTheme
+    : 'light';
+
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next    = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+  }
+</script>
+
+</body>
+</html>
