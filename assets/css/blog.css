@@ -64,3 +64,14 @@ html[data-theme="dark"] .post-strata > g { opacity:.62; }
 .post-back { display:inline-flex; align-items:center; gap:8px; width:max-content; font-weight:700; font-size:.92rem; color:#12684b; text-decoration:none; }
 .post-back:hover { text-decoration:underline; text-underline-offset:3px; }
 html[data-theme="dark"] .post-back { color:#74d7ae; }
+
+/* ----- Lists and tables inside posts ----- */
+.post ul, .post ol { margin:0 0 1.2em; padding-left:1.4em; color:var(--post-ink); }
+.post li { margin:0 0 .5em; font-size:1.08rem; line-height:1.65; }
+.post li::marker { color:var(--post-green); font-weight:700; }
+.post-head + .post-note { margin-top:26px; }
+.post-table { overflow-x:auto; margin:0 0 1.3em; }
+.post-table table { width:100%; border-collapse:collapse; font-size:1rem; line-height:1.5; color:var(--post-ink); }
+.post-table th { text-align:left; font-weight:700; color:var(--post-green); padding:8px 14px 8px 0; border-bottom:2px solid var(--post-line); }
+.post-table td { padding:10px 14px 10px 0; border-bottom:1px solid var(--post-line); vertical-align:top; }
+.post-table td:first-child { font-weight:600; }
