@@ -1,0 +1,66 @@
+<p class="ca-lede">Integrals add up quantities that change from point to point. A rod whose density varies, a disk that is denser near the center, a spring that pushes back harder the more it is stretched, water that must be lifted different distances from different depths, and a dam that is pushed harder near the bottom: in each case we cut the object or the motion into small pieces, treat the changing quantity as constant on each piece, add, and take the limit. The result is a definite integral.</p>
+<div class="ca-goals"><b>Learning objectives</b> Find the mass of a thin rod from a linear density; find the mass of a disk from a radial density; compute the work done by a variable force, including springs (Hooke's law); set up and compute the work needed to pump liquid out of a tank; find the force of a liquid on a submerged vertical plate.</div>
+
+<section class="ca-panel" id="rod"><h3>01 · Mass of a thin rod</h3>
+<div class="ca-definition"><strong>Linear density</strong>
+<p>A thin rod lies along the x-axis from x = a to x = b. If its density (mass per unit length) is a constant ρ, its mass is ρ(b − a). If the density ρ(x) changes from point to point, cut [a, b] into n pieces; the piece [xᵢ₋₁, xᵢ] has mass mᵢ ≈ ρ(xᵢ*)Δx. Adding gives a Riemann sum, and in the limit</p>
+<p class="ca-center"><b>m = lim<sub>n→∞</sub> Σ ρ(xᵢ*)Δx = ∫<sub>a</sub><sup>b</sup> ρ(x) dx</b>.</p>
+<p>Example: a rod on [0, 4] with density ρ(x) = 2 + x kg/m has mass ∫<sub>0</sub><sup>4</sup> (2 + x) dx = [2x + x²/2]<sub>0</sub><sup>4</sup> = <b>16 kg</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-grip-lines"></i> INTERACTIVE · DENSER IS DARKER</div>
+<div id="rod-lab"></div>
+</section>
+
+<section class="ca-panel" id="disk"><h3>02 · Mass of a disk with radial density</h3>
+<div class="ca-definition"><strong>Thin rings</strong>
+<p>A thin disk of radius r is centered at the origin, and its density depends only on the distance x from the center: ρ(x) (mass per unit area). Cut [0, r] into pieces; each piece sweeps out a thin ring with inner radius xᵢ₋₁ and outer radius xᵢ, of area π(xᵢ² − xᵢ₋₁²) = π(xᵢ + xᵢ₋₁)Δx ≈ 2πxᵢ*Δx. Its mass is about 2πxᵢ*ρ(xᵢ*)Δx, so</p>
+<p class="ca-center"><b>m = ∫<sub>0</sub><sup>r</sup> 2πx ρ(x) dx</b>.</p>
+<p>Example: ρ(x) = 10 − x² and r = 3: m = 2π∫<sub>0</sub><sup>3</sup> (10x − x³) dx = 2π[5x² − x⁴/4]<sub>0</sub><sup>3</sup> = 2π(45 − 81/4) = <b>99π/2</b>.</p><p>This is the shell idea of Section 2.3 in two dimensions: a thin ring unrolls into a strip of length 2πx and width Δx.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-circle-dot"></i> INTERACTIVE · ADD UP THE RINGS</div>
+<div id="disk-lab"></div>
+</section>
+
+<section class="ca-panel" id="work"><h3>03 · Work done by a variable force</h3>
+<div class="ca-definition"><strong>Work</strong>
+<p>A constant force F moving an object a distance d does work W = Fd. If the force F(x) varies as the object moves along the x-axis from a to b, then</p>
+<p class="ca-center"><b>W = ∫<sub>a</sub><sup>b</sup> F(x) dx</b>.</p>
+<div class="ca-scroll-x"><table class="ca-data-table"><tr><th>system</th><th>length</th><th>force</th><th>work</th></tr><tr><td>metric</td><td>meters (m)</td><td>newtons (N)</td><td>joules (J)</td></tr><tr><td>English</td><td>feet (ft)</td><td>pounds (lb)</td><td>foot-pounds (ft-lb)</td></tr></table></div>
+<p><b>Hooke's law:</b> the force needed to stretch or compress a spring x units from its natural (equilibrium) length is <b>F(x) = kx</b>, where k &gt; 0 is the spring constant.</p>
+<p>Example: a force of 30 N stretches a spring 5 cm = 0.05 m, so 30 = k(0.05) and k = 600 N/m. To stretch it an additional 20 cm (from 0.05 m to 0.25 m): W = ∫<sub>0.05</sub><sup>0.25</sup> 600x dx = 300[x²]<sub>0.05</sub><sup>0.25</sup> = 300(0.0625 − 0.0025) = <b>18 J</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-arrows-left-right-to-line"></i> INTERACTIVE · STRETCH THE SPRING</div>
+<div id="spring-lab"></div>
+</section>
+
+<section class="ca-panel" id="pumping"><h3>04 · Work done in pumping</h3>
+<div class="ca-definition"><strong>One layer at a time</strong>
+<p>All the water in a thin horizontal layer is lifted the same distance. Let x be the depth below the top of the tank and A(x) the area of the layer at depth x. Water weighs <b>62.4 lb/ft³</b> (or 9800 N/m³).</p>
+<ol class="ca-steps-list"><li><b>Volume</b> of the layer: A(x)Δx.</li><li><b>Weight</b> (the force): 62.4 A(x)Δx.</li><li><b>Distance</b> it is lifted: x to the top edge, more if there is a spout.</li><li><b>Work</b> for the layer: weight times distance. Add the layers and take the limit.</li></ol>
+<p class="ca-center"><b>W = ∫ 62.4 · A(x) · (distance lifted) dx</b>, over the depths where water is removed.</p>
+<p>Example: a cone-shaped tank, point down, is 10 ft deep with top radius 5 ft, and it is full. Pump water over the top edge until 2 ft of water remain. By similar triangles the radius at depth x is r = (10 − x)/2 = 5 − x/2, and water is removed from x = 0 to x = 8:</p>
+<p class="ca-center">W = ∫<sub>0</sub><sup>8</sup> 62.4π x(5 − x/2)² dx = 62.4π[25x²/2 − 5x³/3 + x⁴/16]<sub>0</sub><sup>8</sup> = 62.4π · 608/3 = 12,646.4π ≈ <b>39,730 ft-lb</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-faucet-drip"></i> INTERACTIVE · EMPTY THE TANK</div>
+<div id="pump-lab"></div>
+</section>
+
+<section class="ca-panel" id="force"><h3>05 · Force on a submerged plate</h3>
+<div class="ca-definition"><strong>Pressure grows with depth</strong>
+<p>At depth s the pressure of a liquid is <b>p = ρs</b>, where ρ is its weight density (62.4 lb/ft³ for water). On a <b>horizontal</b> plate the depth is the same everywhere, so force = pressure × area. On a <b>vertical</b> plate the depth changes, so cut the plate into thin horizontal strips. The strip at position x has depth s(x), width w(x), and height Δx, and the force on it is about ρ s(x) w(x)Δx. Adding,</p>
+<p class="ca-center"><b>F = ∫<sub>a</sub><sup>b</sup> ρ w(x) s(x) dx</b>.</p>
+<p>Choose the coordinate that makes the width easiest. Then write the depth in the same coordinate.</p>
+<p>Example: a gate 6 ft wide and 4 ft high has its top edge 2 ft below the surface. With y measured down from the top edge, w = 6 and s = y + 2: F = ∫<sub>0</sub><sup>4</sup> 62.4 · 6(y + 2) dy = 374.4[y²/2 + 2y]<sub>0</sub><sup>4</sup> = <b>5990.4 lb</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-water"></i> INTERACTIVE · LOWER THE PLATE</div>
+<div id="force-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="force-steps"></div>
+</section>
+
+<!--GUIDED|Physical Applications|Original problems on mass, work, pumping, and force. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Physical Applications
+Q: A rod on [0, 4] has density ρ(x) = 3e<sup>−x/2</sup> kg/m. What is its mass?
+A: m = ∫<sub>0</sub><sup>4</sup> 3e<sup>−x/2</sup> dx = [−6e<sup>−x/2</sup>]<sub>0</sub><sup>4</sup> = 6(1 − e<sup>−2</sup>) ≈ 5.19 kg.
+Q: A force of 30 N stretches a spring 5 cm. How much work stretches it an additional 20 cm?
+A: k = 30/0.05 = 600 N/m, and W = ∫<sub>0.05</sub><sup>0.25</sup> 600x dx = 300(0.25² − 0.05²) = 18 J.
+Q: A bowl is the lower half of a ball of radius 4 ft and is full of water. Find the work to pump all the water over the rim.
+A: At depth x the layer is a disk of radius √(16 − x²), so W = 62.4π∫<sub>0</sub><sup>4</sup> x(16 − x²) dx = 62.4π[8x² − x⁴/4]<sub>0</sub><sup>4</sup> = 62.4 · 64π = 3993.6π ≈ 12,546 ft-lb.
+Q: Two triangular plates have the same size, 6 ft wide and 4 ft high, with the top at the surface. One points down, one points up. Which one feels more force?
+A: The one that points up, because its wide part is deeper: 62.4∫<sub>0</sub><sup>4</sup> y(1.5y) dy = 1996.8 lb, against 62.4∫<sub>0</sub><sup>4</sup> y(6 − 1.5y) dy = 998.4 lb.
+-->

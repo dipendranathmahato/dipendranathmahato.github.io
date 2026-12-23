@@ -1,0 +1,62 @@
+<p class="ca-lede">An area is the integral of a length: cut the region into thin strips, add their areas, and take the limit. A volume works the same way. Cut a solid into thin slices, multiply the area of each face by the thickness, add, and take the limit. So if we know the area A(x) of every slice, we know the volume. When the solid comes from spinning a region about a line, the slices are disks or washers and A(x) is easy to write down.</p>
+<div class="ca-goals"><b>Learning objectives</b> Find the volume of a solid by integrating its cross-sectional area; set up volumes of solids with a given base and known cross-sections; use the disk method for solids of revolution; use the washer method when the solid has a hole, including rotation about lines other than the coordinate axes.</div>
+
+<section class="ca-panel" id="slicing"><h3>01 · Volume by slicing</h3>
+<div class="ca-definition"><strong>The slicing method</strong>
+<p>Place the solid along the x-axis from x = a to x = b, and let A(x) be the area of the cross-section perpendicular to the axis at x. A slice of thickness Δx has volume about A(xᵢ*)Δx. Adding the slices and letting n → ∞,</p>
+<p class="ca-center"><b>V = lim<sub>n→∞</sub> Σ A(xᵢ*)Δx = ∫<sub>a</sub><sup>b</sup> A(x) dx</b>.</p>
+<ol class="ca-steps-list"><li><b>Sketch</b> the solid and choose the axis to slice along.</li><li><b>Draw one slice</b> at a general x and name its shape.</li><li><b>Write its side or radius in terms of x</b>, then its area A(x).</li><li><b>Integrate</b> A(x) from one end of the solid to the other.</li></ol>
+<p>Example: a pyramid 6 units tall has a square base of side 4. Measure x from the tip. By similar triangles the slice at x is a square of side s with s/x = 4/6, so s = 2x/3 and A(x) = 4x²/9. Then V = ∫<sub>0</sub><sup>6</sup> 4x²/9 dx = [4x³/27]<sub>0</sub><sup>6</sup> = <b>32</b>, which agrees with ⅓ · base · height = ⅓ · 16 · 6.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-bread-slice"></i> INTERACTIVE · SLICE THE SOLID</div>
+<p>Move the highlighted slice along the solid and watch its area on the graph of A(x). The volume of the solid is the area under that graph.</p>
+<div id="slice-lab"></div>
+</section>
+
+<section class="ca-panel" id="base"><h3>02 · Solids built on a base</h3>
+<div class="ca-definition"><strong>Known cross-sections</strong>
+<p>Some solids are described by a flat <b>base</b> and by the <b>shape</b> of the slices standing on it. The width w(x) of the base at x is one side (or the diameter) of the slice, so the area is a constant times w(x)²:</p>
+<div class="ca-scroll-x"><table class="ca-data-table"><tr><th>slice standing on the width w</th><th>area A</th></tr><tr><td>square</td><td>w²</td></tr><tr><td>semicircle (diameter w)</td><td>½π(w/2)² = πw²/8</td></tr><tr><td>equilateral triangle</td><td>√3 w²/4</td></tr><tr><td>right isosceles triangle, leg w</td><td>w²/2</td></tr></table></div>
+<p>Example: the base is the region under y = √x from x = 0 to x = 4 and the slices are squares. Then w = √x, A(x) = x, and V = ∫<sub>0</sub><sup>4</sup> x dx = <b>8</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shapes"></i> INTERACTIVE · CHANGE THE BASE OR THE SHAPE</div>
+<div id="base-lab"></div>
+</section>
+
+<section class="ca-panel" id="disk"><h3>03 · The disk method</h3>
+<div class="ca-definition"><strong>Spin a region about its edge</strong>
+<p>Rotate the region under y = f(x) ≥ 0, a ≤ x ≤ b, about the x-axis. Each slice is a full disk of radius R(x) = f(x), so A(x) = π[f(x)]² and</p>
+<p class="ca-center"><b>V = ∫<sub>a</sub><sup>b</sup> π[f(x)]² dx</b>.</p>
+<p>For a region between x = g(y) and the y-axis, c ≤ y ≤ d, rotated about the y-axis, the disks are horizontal: <b>V = ∫<sub>c</sub><sup>d</sup> π[g(y)]² dy</b>. The variable of integration is the one that runs <b>along the axis of rotation</b>.</p>
+<p>Example: y = √x on [0, 4] about the x-axis gives V = ∫<sub>0</sub><sup>4</sup> π(√x)² dx = π[x²/2]<sub>0</sub><sup>4</sup> = <b>8π</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-rotate"></i> INTERACTIVE · SPIN THE REGION, THEN CUT IT INTO DISKS</div>
+<div id="disk-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="disk-steps"></div>
+</section>
+
+<section class="ca-panel" id="washer"><h3>04 · The washer method</h3>
+<div class="ca-definition"><strong>When there is a hole</strong>
+<p>If the region does not touch the axis of rotation, each slice is a disk with a hole: a <b>washer</b>. Let R(x) be the distance from the axis to the <b>far</b> edge of the region and r(x) the distance to the <b>near</b> edge. Then A(x) = πR² − πr² and</p>
+<p class="ca-center"><b>V = ∫<sub>a</sub><sup>b</sup> π([R(x)]² − [r(x)]²) dx</b>.</p>
+<p>For rotation about a line y = k, R and r are still distances: R(x) = |far curve − k| and r(x) = |near curve − k|.</p>
+<p>Example: the region between y = √x and y = x/2 (they meet at x = 0 and x = 4) about the x-axis has R = √x and r = x/2, so V = π∫<sub>0</sub><sup>4</sup> (x − x²/4) dx = π(8 − 16/3) = <b>8π/3</b>.</p></div>
+<aside class="ca-mistake" role="note"><div class="ca-mistake-heading"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> R² − r² IS NOT (R − r)²</div><ul><li>The area of a washer is the big disk minus the small disk: πR² − πr². With R = 3 and r = 2 that is 5π, while π(3 − 2)² is only π. The lab shows both numbers.</li></ul></aside>
+<div class="ca-lab-kicker"><i class="fa-regular fa-circle-dot"></i> INTERACTIVE · MOVE THE AXIS OF ROTATION</div>
+<div id="washer-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="washer-steps"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-ruler"></i> NAME THE RADII</div>
+<p>The region is bounded by y = √x and y = x/2. Choose R and r for each axis.</p>
+<div id="radii-cards"></div>
+</section>
+
+<!--GUIDED|Determining Volumes by Slicing|Original problems on slicing, disks, and washers. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Determining Volumes by Slicing
+Q: A solid lies between x = 0 and x = 3, and its slice at x is a rectangle with sides x and x + 2. Find its volume.
+A: A(x) = x² + 2x, so V = ∫<sub>0</sub><sup>3</sup> (x² + 2x) dx = [x³/3 + x²]<sub>0</sub><sup>3</sup> = 9 + 9 = 18.
+Q: Rotate the region under y = 1 + x², 0 ≤ x ≤ 1, about the x-axis. Find the volume.
+A: V = π∫<sub>0</sub><sup>1</sup> (1 + x²)² dx = π∫<sub>0</sub><sup>1</sup> (1 + 2x² + x⁴) dx = π(1 + 2/3 + 1/5) = 28π/15.
+Q: Set up the volume when the region between y = √x and y = x/2 is rotated about y = −1.
+A: Both distances grow by 1: R = √x + 1 and r = x/2 + 1, so V = π∫<sub>0</sub><sup>4</sup> [(√x + 1)² − (x/2 + 1)²] dx = 16π/3.
+Q: Why is the variable of integration x for disks about the x-axis but y for disks about the y-axis?
+A: The slices are perpendicular to the axis of rotation, so their thickness is measured along that axis.
+-->

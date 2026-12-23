@@ -1,0 +1,28 @@
+<dialog class="ca-modal" id="formulas-modal"><div class="ca-modal-head"><div><small>MATH 2414 · CALCULUS II</small><h2>Formula sheet</h2></div><button aria-label="Close the formula sheet" class="ca-btn ca-btn-outline" id="formulas-close" type="button">✕ Close</button></div><div class="ca-modal-body ca-foundation-book">
+<article class="ca-foundation-chapter">
+<p class="ca-foundation-lede">The formulas from the sections on this page, for study. The syllabus says what is allowed on tests.</p>
+<section class="ca-foundation-section"><h3><i class="fa-solid fa-chart-area"></i> Chapter 1 · Integrals</h3>
+<div class="ca-formula-grid ca-math-labels">
+<div><b>powers</b>∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, n ≠ −1<br>∫ dx/x = ln|x| + C</div>
+<div><b>exponentials</b>∫ eˣ dx = eˣ + C<br>∫ bˣ dx = bˣ/ln b + C</div>
+<div><b>sine and cosine</b>∫ sin x dx = −cos x + C<br>∫ cos x dx = sin x + C</div>
+<div><b>secant and tangent</b>∫ sec²x dx = tan x + C<br>∫ sec x tan x dx = sec x + C</div>
+<div><b>cosecant and cotangent</b>∫ csc²x dx = −cot x + C<br>∫ csc x cot x dx = −csc x + C</div>
+<div><b>inverse trigonometric (a &gt; 0)</b>∫ du/√(a² − u²) = sin⁻¹(u/a) + C<br>∫ du/(a² + u²) = (1/a) tan⁻¹(u/a) + C<br>∫ du/(u√(u² − a²)) = (1/a) sec⁻¹(|u|/a) + C</div>
+<div><b>Fundamental Theorem</b>d/dx ∫<sub>a</sub><sup>x</sup> f(t) dt = f(x)<br>∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a), where F′ = f</div>
+<div><b>substitution</b>∫<sub>a</sub><sup>b</sup> f(g(x))g′(x) dx = ∫<sub>g(a)</sub><sup>g(b)</sup> f(u) du</div>
+<div><b>average value</b>f<sub>ave</sub> = (1/(b − a)) ∫<sub>a</sub><sup>b</sup> f(x) dx</div>
+</div></section>
+<section class="ca-foundation-section"><h3><i class="fa-solid fa-cubes"></i> Chapter 2 · Applications</h3>
+<div class="ca-formula-grid ca-math-labels">
+<div><b>slicing</b>V = ∫<sub>a</sub><sup>b</sup> A(x) dx</div>
+<div><b>disks</b>V = ∫<sub>a</sub><sup>b</sup> π[R(x)]² dx</div>
+<div><b>washers</b>V = ∫<sub>a</sub><sup>b</sup> π([R(x)]² − [r(x)]²) dx</div>
+<div><b>shells</b>V = ∫<sub>a</sub><sup>b</sup> 2π(radius)(height) dx</div>
+<div><b>arc length</b>L = ∫<sub>a</sub><sup>b</sup> √(1 + [f′(x)]²) dx<br>L = ∫<sub>c</sub><sup>d</sup> √(1 + [g′(y)]²) dy</div>
+<div><b>surface area, about the x-axis</b>S = ∫<sub>a</sub><sup>b</sup> 2πf(x)√(1 + [f′(x)]²) dx</div>
+<div><b>mass</b>rod: m = ∫<sub>a</sub><sup>b</sup> ρ(x) dx<br>disk: m = ∫<sub>0</sub><sup>r</sup> 2πxρ(x) dx</div>
+<div><b>work</b>W = ∫<sub>a</sub><sup>b</sup> F(x) dx<br>spring: F(x) = kx</div>
+<div><b>force on a submerged plate</b>F = ∫<sub>a</sub><sup>b</sup> ρ w(x) s(x) dx<br>w = width, s = depth, ρ = weight density</div>
+</div></section>
+</article></div></dialog>

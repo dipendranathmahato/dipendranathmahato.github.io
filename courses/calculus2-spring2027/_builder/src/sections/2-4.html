@@ -1,0 +1,54 @@
+<p class="ca-lede">A string laid along a curve can be straightened and measured with a ruler. Calculus does the same thing without the string: replace the curve by many short line segments, add their lengths, and take the limit. Then spin the curve about an axis. Each short segment sweeps out a thin slanted band, and adding the bands gives the area of the surface. Both formulas are built from one small piece of length, ds.</p>
+<div class="ca-goals"><b>Learning objectives</b> Find the length of a curve y = f(x) between two points; find the length of a curve x = g(y); recognize when the integrand simplifies and when a numerical value is needed; find the area of a surface of revolution, using the slanted length ds and not dx.</div>
+
+<section class="ca-panel" id="length"><h3>01 · Length from short segments</h3>
+<div class="ca-definition"><strong>Arc length of y = f(x)</strong>
+<p>Divide [a, b] into n pieces and join the points of the curve with segments. A segment has horizontal leg Δx and vertical leg Δy, so its length is √((Δx)² + (Δy)²) = √(1 + (Δy/Δx)²) Δx. By the Mean Value Theorem Δy/Δx = f′(xᵢ*) for some xᵢ* in the piece. If f′ is continuous (the curve is <b>smooth</b>), the sum is a Riemann sum and</p>
+<p class="ca-center"><b>L = ∫<sub>a</sub><sup>b</sup> √(1 + [f′(x)]²) dx</b>.</p>
+<p>Example: y = (2/3)x<sup>3/2</sup> on [0, 3] has f′(x) = √x, so L = ∫<sub>0</sub><sup>3</sup> √(1 + x) dx = [(2/3)(1 + x)<sup>3/2</sup>]<sub>0</sub><sup>3</sup> = (2/3)(8 − 1) = <b>14/3</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-bezier-curve"></i> INTERACTIVE · STRAIGHTEN THE CURVE</div>
+<div id="length-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-magnifying-glass-plus"></i> INTERACTIVE · ONE PIECE UNDER THE MICROSCOPE</div>
+<p>Shrink Δx and compare the straight segment, the formula √(1 + [f′(x)]²) Δx, and the true length of the curve over the piece.</p>
+<div id="ds-lab"></div>
+</section>
+
+<section class="ca-panel" id="square"><h3>02 · Computing the integral</h3>
+<div class="ca-definition"><strong>Three things can happen</strong>
+<ul><li><b>1 + [f′(x)]² is simple.</b> For f′(x) = √x it is 1 + x, and substitution finishes the job.</li><li><b>1 + [f′(x)]² is a perfect square.</b> If f′(x) = A − B with 4AB = 1, then 1 + (A − B)² = (A + B)², and the square root disappears.</li><li><b>Neither.</b> For y = sin x the integral ∫ √(1 + cos²x) dx has no elementary antiderivative. Set it up and use a numerical value.</li></ul></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="length-steps"></div>
+</section>
+
+<section class="ca-panel" id="iny"><h3>03 · Curves x = g(y)</h3>
+<div class="ca-definition"><strong>The same formula with y in charge</strong>
+<p>If the curve is x = g(y) for c ≤ y ≤ d and g′ is continuous, then <b>L = ∫<sub>c</sub><sup>d</sup> √(1 + [g′(y)]²) dy</b>.</p>
+<p>Use it when the curve is naturally written this way, or when f′ blows up. The curve y = x<sup>2/3</sup> from (0, 0) to (8, 4) has a <b>vertical tangent</b> at the origin: f′(x) = (2/3)x<sup>−1/3</sup> is undefined at x = 0. Written as x = y<sup>3/2</sup>, it has g′(y) = (3/2)√y, which is continuous on [0, 4], and L = ∫<sub>0</sub><sup>4</sup> √(1 + 9y/4) dy = (8/27)(10√10 − 1) ≈ <b>9.073</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-right-left"></i> INTERACTIVE · ONE CURVE, TWO INTEGRANDS</div>
+<div id="iny-lab"></div>
+</section>
+
+<section class="ca-panel" id="surface"><h3>04 · Area of a surface of revolution</h3>
+<div class="ca-definition"><strong>Add up slanted bands</strong>
+<p>Rotate y = f(x) ≥ 0, a ≤ x ≤ b, about the x-axis. A short segment of the curve sweeps out a band shaped like a lampshade (a <b>frustum</b> of a cone) with area 2π · (average radius) · (slant length). The slant length is ds = √(1 + [f′(x)]²) dx, so</p>
+<p class="ca-center"><b>S = ∫<sub>a</sub><sup>b</sup> 2πf(x) √(1 + [f′(x)]²) dx</b>.</p>
+<p>In every case S = ∫ 2π(radius) ds. About the y-axis the radius is x, so S = ∫ 2πx ds.</p>
+<p>Example: y = √x on [2, 6]. Here 1 + [f′(x)]² = 1 + 1/(4x), so S = 2π∫<sub>2</sub><sup>6</sup> √(x + 1/4) dx = (4π/3)[(x + 1/4)<sup>3/2</sup>]<sub>2</sub><sup>6</sup> = (4π/3)(125/8 − 27/8) = <b>49π/3</b>.</p></div>
+<aside class="ca-mistake" role="note"><div class="ca-mistake-heading"><i aria-hidden="true" class="fa-solid fa-triangle-exclamation"></i> USE ds, NOT dx</div><ul><li>For volume, thin disks of thickness dx are good enough: the error disappears in the limit. For area it does not. The integral ∫ 2πf(x) dx misses the slant, and taking more bands does not repair it. Try both kinds of bands in the lab.</li></ul></aside>
+<div class="ca-lab-kicker"><i class="fa-solid fa-paint-roller"></i> INTERACTIVE · COVER THE SURFACE WITH BANDS</div>
+<div id="surface-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="surface-steps"></div>
+</section>
+
+<!--GUIDED|Arc Length of a Curve and Surface Area|Original problems on arc length and surface area. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Arc Length of a Curve and Surface Area
+Q: Find the length of y = x³/6 + 1/(2x) on [1, 2].
+A: f′ = x²/2 − 1/(2x²) and 1 + (f′)² = (x²/2 + 1/(2x²))². So L = [x³/6 − 1/(2x)]<sub>1</sub><sup>2</sup> = (4/3 − 1/4) − (1/6 − 1/2) = 17/12.
+Q: Set up, but do not evaluate, the length of y = x² on [0, 3].
+A: f′(x) = 2x, so L = ∫<sub>0</sub><sup>3</sup> √(1 + 4x²) dx (≈ 9.747).
+Q: The line y = 3x/4, 0 ≤ x ≤ 4, is rotated about the x-axis. Find the surface area with calculus and check it with geometry.
+A: √(1 + 9/16) = 5/4, so S = 2π∫<sub>0</sub><sup>4</sup> (3x/4)(5/4) dx = 2π · (15/16) · 8 = 15π. The surface is a cone with radius 3 and slant length 5: πrℓ = 15π.
+Q: Why does ∫ 2πf(x) dx give the wrong surface area?
+A: It uses the horizontal width dx of each band. The band is slanted, and its width along the surface is ds = √(1 + (f′)²) dx, which is longer whenever f′ ≠ 0.
+-->

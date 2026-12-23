@@ -1,0 +1,56 @@
+<p class="ca-lede">Rotate the region under a curve about the y-axis and try to use washers: you must solve y = f(x) for x, and often you cannot. There is another way to cut the solid. Keep the strips vertical, <b>parallel</b> to the axis of rotation, and spin each one. A thin strip sweeps out a thin tube, a <b>cylindrical shell</b>. Nested tubes fill the whole solid, like the layers of an onion or the rings of a tree trunk.</p>
+<div class="ca-goals"><b>Learning objectives</b> Explain why a thin shell has volume about 2π · radius · height · thickness; find volumes with V = ∫ 2πx f(x) dx; set up shells for rotation about the x-axis and about lines x = k; choose between disks, washers, and shells.</div>
+
+<section class="ca-panel" id="unroll"><h3>01 · The volume of one shell</h3>
+<div class="ca-definition"><strong>Cut it open and flatten it</strong>
+<p>Take a tube with average radius x, height h, and wall thickness Δx. Cut it along its height and unroll it. It becomes a flat slab, almost exactly a box: as long as the circumference 2πx, as tall as h, and as thick as Δx.</p>
+<p class="ca-center"><b>V<sub>shell</sub> = 2πx · h · Δx</b> = (circumference)(height)(thickness).</p>
+<p>When x is the <b>midpoint</b> radius, this is not even an approximation: π(x + Δx/2)²h − π(x − Δx/2)²h = 2πx·h·Δx.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-scroll"></i> INTERACTIVE · UNROLL THE SHELL</div>
+<div id="unroll-lab"></div>
+</section>
+
+<section class="ca-panel" id="shells"><h3>02 · The method of cylindrical shells</h3>
+<div class="ca-definition"><strong>Rotation about the y-axis</strong>
+<p>Let R be the region under y = f(x) ≥ 0 for 0 ≤ a ≤ x ≤ b. Rotated about the y-axis, the strip at x sweeps out a shell of radius x and height f(x). Adding the shells and taking the limit,</p>
+<p class="ca-center"><b>V = ∫<sub>a</sub><sup>b</sup> 2πx f(x) dx</b>.</p>
+<p>Example: y = 4x − x³ on [0, 2]. Washers would need the cubic solved for x. Shells do not: V = 2π∫<sub>0</sub><sup>2</sup> x(4x − x³) dx = 2π[4x³/3 − x⁵/5]<sub>0</sub><sup>2</sup> = 2π(32/3 − 32/5) = <b>128π/15</b>.</p>
+<p><b>Rotation about the x-axis</b> works the same way with y in charge: for the region between x = g(y) and the y-axis, c ≤ y ≤ d, V = ∫<sub>c</sub><sup>d</sup> 2πy g(y) dy.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-layer-group"></i> INTERACTIVE · FILL THE SOLID WITH SHELLS</div>
+<div id="shell-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="shell-steps"></div>
+</section>
+
+<section class="ca-panel" id="axis"><h3>03 · Two curves and other axes</h3>
+<div class="ca-definition"><strong>Radius and height are distances</strong>
+<p>In general <b>V = ∫<sub>a</sub><sup>b</sup> 2π(radius)(height) dx</b>.</p>
+<ul><li><b>Height</b> of the strip at x: (upper curve) − (lower curve). It does not depend on the axis.</li><li><b>Radius</b>: the distance from the strip to the axis x = k. It is x − k when the axis is to the left of the region and k − x when it is to the right.</li></ul>
+<p>Example: the region between y = √x and y = x/2 about the line x = 5 gives V = ∫<sub>0</sub><sup>4</sup> 2π(5 − x)(√x − x/2) dx = <b>136π/15</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-arrows-left-right"></i> INTERACTIVE · MOVE THE AXIS</div>
+<div id="axis-lab"></div>
+</section>
+
+<section class="ca-panel" id="which"><h3>04 · Disks, washers, or shells?</h3>
+<div class="ca-definition"><strong>Look at the strip first</strong>
+<p>Draw the strip that is easy to describe (one upper curve, one lower curve, no solving). Then see how it sits next to the axis:</p>
+<div class="ca-scroll-x"><table class="ca-data-table"><tr><th>strip and axis</th><th>slice</th><th>integral</th></tr><tr><td>perpendicular, touching the axis</td><td>disk</td><td>∫ πR²</td></tr><tr><td>perpendicular, with a gap</td><td>washer</td><td>∫ π(R² − r²)</td></tr><tr><td>parallel</td><td>shell</td><td>∫ 2π(radius)(height)</td></tr></table></div>
+<p>Both methods give the same volume whenever both can be carried out. So the question is only which integral is easier.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-code-compare"></i> INTERACTIVE · ONE SOLID, CUT TWO WAYS</div>
+<div id="compare-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-hand-pointer"></i> CHOOSE THE METHOD</div>
+<p>Choose the method that gives the simplest single integral.</p>
+<div id="method-cards"></div>
+</section>
+
+<!--GUIDED|Volumes of Revolution: Cylindrical Shells|Original problems on shells and on choosing a method. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Volumes of Revolution: Cylindrical Shells
+Q: Find the volume when the region under y = 1 + x²/4, 1 ≤ x ≤ 3, is rotated about the y-axis.
+A: V = 2π∫<sub>1</sub><sup>3</sup> (x + x³/4) dx = 2π[x²/2 + x⁴/16]<sub>1</sub><sup>3</sup> = 2π(4 + 5) = 18π.
+Q: The region between y = √x and y = x/2 is rotated about x = −1. Set up the integral.
+A: The radius is x − (−1) = x + 1 and the height is √x − x/2: V = ∫<sub>0</sub><sup>4</sup> 2π(x + 1)(√x − x/2) dx. (Its value is 104π/15.)
+Q: Why is there no r² in the shell formula?
+A: A shell is not a difference of two disks but a rolled-up sheet. Its area is the circumference 2π · radius times the height, so the radius appears to the first power.
+Q: The region under y = e<sup>−x²</sup>, 0 ≤ x ≤ 2, is rotated about the y-axis. Why are shells the natural choice?
+A: V = ∫<sub>0</sub><sup>2</sup> 2πx e<sup>−x²</sup> dx, and the extra factor x is exactly what the substitution u = x² needs: V = π(1 − e<sup>−4</sup>).
+-->
