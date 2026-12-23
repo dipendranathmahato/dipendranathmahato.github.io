@@ -1,0 +1,61 @@
+<p class="ca-lede">A definite integral with a substitution can skip the return to x: change the limits along with the variable. With that tool, and the shortcuts for even and odd functions, we can measure more than the area under one curve. The area <b>between</b> two curves is the integral of the distance from one to the other.</p>
+<div class="ca-goals"><b>Learning objectives</b> Evaluate definite integrals by substitution, changing the limits; use symmetry to integrate even and odd functions over [−a, a]; find the area between two curves as ∫ (upper − lower) dx; find the limits of integration from the points of intersection; split the integral where the curves cross; integrate with respect to y when that is simpler.</div>
+
+<section class="ca-panel" id="definite"><h3>01 · Substitution in definite integrals</h3>
+<div class="ca-definition"><strong>Two methods</strong>
+<p><b>Method 1:</b> find an antiderivative in x first (substitute back), then use the original limits. <b>Method 2:</b> change the limits along with the variable: if u = g(x), then</p>
+<p class="ca-center"><b>∫<sub>a</sub><sup>b</sup> f(g(x)) g′(x) dx = ∫<sub>g(a)</sub><sup>g(b)</sup> f(u) du</b>,</p>
+<p>and never return to x. Example: ∫<sub>0</sub><sup>1</sup> 3/√(6x + 5) dx with u = 6x + 5, du = 6 dx: x = 0 gives u = 5 and x = 1 gives u = 11, so the integral is ∫<sub>5</sub><sup>11</sup> ½u<sup>−1/2</sup> du = u<sup>1/2</sup>|<sub>5</sub><sup>11</sup> = <b>√11 − √5</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="def-steps"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-arrows-left-right"></i> INTERACTIVE · TWO REGIONS, ONE AREA</div>
+<p>The region under the original integrand on [a, b] and the region under the new integrand on [g(a), g(b)] look different but have the same area.</p>
+<div id="def-lab"></div>
+</section>
+
+<section class="ca-panel" id="symmetry"><h3>02 · Even and odd functions</h3>
+<div class="ca-definition"><strong>Symmetric intervals</strong>
+<p>If f is <b>even</b> (f(−x) = f(x)), then ∫<sub>−a</sub><sup>a</sup> f(x) dx = 2∫<sub>0</sub><sup>a</sup> f(x) dx: the two halves are mirror images. If f is <b>odd</b> (f(−x) = −f(x)), then ∫<sub>−a</sub><sup>a</sup> f(x) dx = 0: the area below the axis cancels the area above.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-left-right"></i> INTERACTIVE · USE THE SYMMETRY</div>
+<div id="sym-lab"></div>
+</section>
+
+<section class="ca-panel" id="dx"><h3>03 · Area between curves: slicing vertically</h3>
+<div class="ca-definition"><strong>Upper minus lower</strong>
+<p>If f and g are continuous and <b>f(x) ≥ g(x)</b> on [a, b], the area of the region between y = f(x) (upper), y = g(x) (lower), x = a, and x = b is</p>
+<p class="ca-center"><b>A = ∫<sub>a</sub><sup>b</sup> [f(x) − g(x)] dx</b>.</p>
+<p>Each vertical rectangle has height f(xᵢ*) − g(xᵢ*) and width Δx; this is a Riemann sum. For an <b>enclosed</b> region no interval is given: the limits a and b are the x-coordinates of the points where the curves meet.</p>
+<p>Example: y = x + 4 and y = x² − 2x. Setting x + 4 = x² − 2x gives x² − 3x − 4 = (x + 1)(x − 4) = 0, so x = −1 and x = 4, and the line is on top between them: A = ∫<sub>−1</sub><sup>4</sup> [(x + 4) − (x² − 2x)] dx = ∫<sub>−1</sub><sup>4</sup> (−x² + 3x + 4) dx = <b>125/6</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-ruler-vertical"></i> INTERACTIVE · THE REPRESENTATIVE RECTANGLE</div>
+<div id="between-lab"></div>
+</section>
+
+<section class="ca-panel" id="crossing"><h3>04 · When the curves cross</h3>
+<div class="ca-definition"><strong>Split at the crossings</strong>
+<p>If the curves cross inside [a, b], the upper curve changes. The area is ∫<sub>a</sub><sup>b</sup> |f(x) − g(x)| dx: split the interval at each crossing and use (upper − lower) on each piece. For y = cos x and y = sin x on [0, π]: they cross at x = π/4, cos x is on top on [0, π/4], and sin x is on top on [π/4, π], so A = ∫<sub>0</sub><sup>π/4</sup> (cos x − sin x) dx + ∫<sub>π/4</sub><sup>π</sup> (sin x − cos x) dx = (√2 − 1) + (1 + √2) = <b>2√2</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="cross-steps"></div>
+</section>
+
+<section class="ca-panel" id="dy"><h3>05 · Slicing horizontally: integrating in y</h3>
+<div class="ca-definition"><strong>Right minus left</strong>
+<p>If the region is bounded by x = f(y) on the right and x = g(y) on the left, with <b>f(y) ≥ g(y)</b> for c ≤ y ≤ d, then</p>
+<p class="ca-center"><b>A = ∫<sub>c</sub><sup>d</sup> [f(y) − g(y)] dy</b>.</p>
+<p>Example: the region enclosed by x = y²/2 − 3 and y = x − 1. Write the line as x = y + 1; then y²/2 − 3 = y + 1 gives (y − 4)(y + 2) = 0, so the curves meet at (5, 4) and (−1, −2). Slicing horizontally: A = ∫<sub>−2</sub><sup>4</sup> [(y + 1) − (y²/2 − 3)] dy = <b>18</b>. Slicing vertically also works, but the lower boundary changes at x = −1, so it takes two integrals and a substitution.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-ruler-horizontal"></i> INTERACTIVE · SLICE IT BOTH WAYS</div>
+<div id="dy-lab"></div>
+</section>
+
+<!--GUIDED|Definite Integral Substitutions and the Area Between Curves|Original problems on changing limits, symmetry, and areas between curves. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Definite Integral Substitutions and the Area Between Curves
+Q: Evaluate ∫<sub>0</sub><sup>1</sup> 3/√(6x + 5) dx by changing the limits.
+A: u = 6x + 5, du = 6 dx; u runs from 5 to 11. ∫<sub>5</sub><sup>11</sup> ½u<sup>−1/2</sup> du = √u |<sub>5</sub><sup>11</sup> = √11 − √5.
+Q: Evaluate ∫<sub>−2</sub><sup>2</sup> (x³ + 3x²) dx.
+A: x³ is odd, so its integral is 0; 3x² is even, so the answer is 2∫<sub>0</sub><sup>2</sup> 3x² dx = 16.
+Q: Find the area enclosed by y = x + 4 and y = x² − 2x.
+A: They meet at x = −1 and x = 4, and the line is on top. A = ∫<sub>−1</sub><sup>4</sup> (−x² + 3x + 4) dx = [−x³/3 + 3x²/2 + 4x]<sub>−1</sub><sup>4</sup> = 56/3 − (−13/6) = 125/6.
+Q: Find the area between y = cos x and y = sin x on [0, π].
+A: Split at π/4: ∫<sub>0</sub><sup>π/4</sup> (cos x − sin x) dx + ∫<sub>π/4</sub><sup>π</sup> (sin x − cos x) dx = (√2 − 1) + (1 + √2) = 2√2.
+Q: Find the area enclosed by x = y²/2 − 3 and y = x − 1.
+A: In y: ∫<sub>−2</sub><sup>4</sup> [(y + 1) − (y²/2 − 3)] dy = [−y³/6 + y²/2 + 4y]<sub>−2</sub><sup>4</sup> = 40/3 − (−14/3) = 18.
+-->
