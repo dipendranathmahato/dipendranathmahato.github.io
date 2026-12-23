@@ -1,0 +1,40 @@
+<p class="ca-lede">The chain rule says d/dx f(g(x)) = f′(g(x))·g′(x). Read backwards, it says that an integrand of the form f′(g(x))·g′(x) has antiderivative f(g(x)). <b>Substitution</b> organizes this: name the inside function u = g(x), replace g′(x) dx by du, and the integral becomes a simpler one in u.</p>
+<div class="ca-goals"><b>Learning objectives</b> Recognize an integrand of the form f′(g(x))g′(x); choose a substitution u = g(x) and rewrite the integral in u, adjusting constants; return to the original variable; integrate exponentials and expressions of the form g′(x)/g(x).</div>
+
+<section class="ca-panel" id="idea"><h3>01 · Reversing the chain rule</h3>
+<div class="ca-definition"><strong>Substitution</strong>
+<p>From the chain rule, ∫ f′(g(x)) g′(x) dx = f(g(x)) + C. Put <b>u = g(x)</b>; then du/dx = g′(x), that is, <b>du = g′(x) dx</b> (the differential of u), and</p>
+<p class="ca-center"><b>∫ f′(g(x)) g′(x) dx = ∫ f′(u) du = f(u) + C = f(g(x)) + C</b>.</p>
+<ol><li>Choose u, usually the "inside" function whose derivative also appears (up to a constant factor).</li><li>Rewrite the whole integral in terms of u and du; no x may remain.</li><li>Integrate with respect to u.</li><li>Substitute back u = g(x).</li></ol></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-hand-pointer"></i> INTERACTIVE · CHOOSE u AND SEE WHAT HAPPENS</div>
+<p>For each integral, try the different choices of u. A good choice leaves only u and du.</p>
+<div id="choose-lab"></div>
+</section>
+
+<section class="ca-panel" id="examples"><h3>02 · Worked examples</h3>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · STEP BY STEP</div>
+<div id="sub-steps"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-check-double"></i> INTERACTIVE · CHECK YOUR ANSWER</div>
+<p>Differentiate your answer, or let the explorer do it. Try ∫ x(x² + 1)⁵ dx with your antiderivative.</p>
+<div id="sub-check"></div>
+</section>
+
+<section class="ca-panel" id="explog"><h3>03 · Exponentials and logarithms</h3>
+<div class="ca-definition"><strong>Two forms worth recognizing</strong>
+<div class="ca-formula-grid ca-math-labels"><div><b>an exponential of a function</b>∫ e<sup>g(x)</sup>g′(x) dx = e<sup>g(x)</sup> + C</div><div><b>derivative over function</b>∫ g′(x)/g(x) dx = ln|g(x)| + C</div></div>
+<p>In both cases u = g(x). Constant factors can be adjusted; a missing factor of x cannot.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · EXPONENTIAL INTEGRANDS</div>
+<div id="exp-steps"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · g′(x)/g(x) INTEGRANDS</div>
+<div id="log-steps"></div>
+</section>
+
+<!--GUIDED|Indefinite Integrals and the Substitution Method|Original problems on choosing u and rewriting integrals. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Indefinite Integrals and the Substitution Method
+Q: Compute ∫ (7x + 9)⁸ dx.
+A: u = 7x + 9, du = 7 dx, so dx = du/7: ∫ u⁸ du/7 = u⁹/63 + C = (7x + 9)⁹/63 + C.
+Q: Compute ∫ cos²θ sin θ dθ.
+A: u = cos θ, du = −sin θ dθ: ∫ u²(−du) = −u³/3 + C = −cos³θ/3 + C.
+Q: Compute ∫ x/(x² + 1) dx.
+A: u = x² + 1, x dx = du/2: ½∫ du/u = ½ ln(x² + 1) + C.
+-->

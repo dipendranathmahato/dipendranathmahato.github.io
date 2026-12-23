@@ -1,0 +1,43 @@
+<p class="ca-lede">You drive 160 miles in 2 hours, an average of 80 mph. Was there a moment when your speedometer showed exactly 80? The <b>Mean Value Theorem</b> says yes. It links an average rate of change over an interval to an instantaneous rate at one point inside it. That link is the reason why the sign of f′ tells us whether f rises or falls, and why antiderivatives differ only by a constant.</p>
+<div class="ca-goals"><b>Learning objectives</b> State Rolle's theorem and the Mean Value Theorem with their hypotheses; find the points c that they promise; give examples where the conclusion fails because a hypothesis fails; use the theorem to compare functions with equal derivatives, to count solutions, and to bound a change.</div>
+
+<section class="ca-panel" id="rolle"><h3>01 · Rolle's theorem</h3>
+<div class="ca-definition"><strong>Equal heights at the ends</strong>
+<p>Let f be <b>continuous on [a, b]</b> and <b>differentiable on (a, b)</b>. If <b>f(a) = f(b)</b>, then there is at least one c in (a, b) with <b>f′(c) = 0</b>.</p>
+<p><b>Why:</b> f has an absolute maximum and minimum on [a, b] (Extreme Value Theorem). If one of them occurs inside, f′ is 0 there (Fermat's theorem). If both occur at the ends, where f has the same value, then f is constant and f′ is 0 everywhere.</p>
+<p>Example: f(x) = x + 1/x on [1/2, 2]. f(1/2) = f(2) = 5/2, and f′(x) = 1 − 1/x² = 0 at <b>c = 1</b>.</p></div>
+</section>
+
+<section class="ca-panel" id="mvt"><h3>02 · The Mean Value Theorem</h3>
+<div class="ca-definition"><strong>Tilt Rolle's theorem</strong>
+<p>If f is continuous on [a, b] and differentiable on (a, b), then there is at least one c in (a, b) with</p>
+<p class="ca-center"><b>f′(c) = (f(b) − f(a))/(b − a)</b>.</p>
+<p>The right side is the slope of the secant line through the endpoints. So somewhere the tangent line is <b>parallel to the secant line</b>.</p>
+<p><b>Why:</b> subtract the secant line from f. The difference g(x) = f(x) − [f(a) + m(x − a)] is 0 at both ends, so Rolle's theorem gives c with g′(c) = f′(c) − m = 0.</p>
+<p>Example: f(x) = √x on [1, 9]. The secant slope is (3 − 1)/8 = 1/4, and 1/(2√c) = 1/4 gives <b>c = 4</b>.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-grip-lines"></i> INTERACTIVE · PARALLEL TO THE SECANT</div>
+<p>Move the endpoints. The lab finds every c. Choose the last three functions to see what goes wrong without the hypotheses.</p>
+<div id="mvt-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-list-check"></i> DOES THE THEOREM APPLY?</div>
+<div id="hyp-cards"></div>
+</section>
+
+<section class="ca-panel" id="consequences"><h3>03 · What follows from it</h3>
+<div class="ca-definition"><strong>Three consequences on an interval I</strong>
+<ul><li><b>If f′ = 0 on I, then f is constant.</b> For any two points, f(q) − f(p) = f′(c)(q − p) = 0.</li><li><b>If f′ = g′ on I, then f = g + C.</b> Apply the first statement to f − g. This is the reason for the + C in antiderivatives.</li><li><b>If f′ &gt; 0 on I, then f is increasing; if f′ &lt; 0, f is decreasing.</b> The sign of f(q) − f(p) = f′(c)(q − p) is the sign of f′(c).</li></ul></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-gauge-high"></i> INTERACTIVE · THE SPEED CAMERA</div>
+<p>Two cameras stand on a road with a 70 mph limit. They only record when a car passes. Can they prove that a driver broke the limit in between?</p>
+<div id="camera-lab"></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="mvt-steps"></div>
+</section>
+
+<!--GUIDED|The Mean Value Theorem|Original problems on Rolle's theorem and the Mean Value Theorem. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|The Mean Value Theorem
+Q: Find the c of the Mean Value Theorem for f(x) = x³ − x on [0, 2].
+A: The secant slope is (6 − 0)/2 = 3. f′(c) = 3c² − 1 = 3 gives c² = 4/3, so c = 2/√3 ≈ 1.155 (the negative root is not in the interval).
+Q: f(x) = |x| on [−1, 1] has f(−1) = f(1), but f′ is never 0. Why is this not a contradiction?
+A: f is not differentiable at 0, so Rolle's theorem does not apply.
+Q: Two functions satisfy f′(x) = g′(x) for all x, and f(0) = g(0) + 5. What is f − g?
+A: f − g is constant, because its derivative is 0. At 0 it equals 5, so f(x) = g(x) + 5 for all x.
+-->

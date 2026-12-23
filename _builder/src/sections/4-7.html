@@ -1,0 +1,42 @@
+<p class="ca-lede">Most equations cannot be solved with a formula. There is no simple expression for the solution of cos x = x. <b>Newton's method</b> starts with a guess, replaces the curve by its tangent line, and moves to the point where the tangent line crosses the x-axis. A few steps usually give more digits than you need. It is one of the ways computers find roots.</p>
+<div class="ca-goals"><b>Learning objectives</b> Derive and use the formula of Newton's method; rewrite an equation as f(x) = 0; approximate roots such as √5 and solutions of equations such as cos x = x; decide when to stop; recognize and explain cases where the method fails.</div>
+
+<section class="ca-panel" id="idea"><h3>01 · Follow the tangent line</h3>
+<div class="ca-definition"><strong>One step</strong>
+<p>To solve f(x) = 0, start with a guess x₀. The tangent line at (x₀, f(x₀)) is y = f(x₀) + f′(x₀)(x − x₀). It crosses the x-axis where y = 0, that is, at x₁ = x₀ − f(x₀)/f′(x₀). Repeat from x₁. In general, as long as f′(xₙ) ≠ 0,</p>
+<p class="ca-center"><b>xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)</b>.</p>
+<p>Example: √5 is the positive solution of f(x) = x² − 5 = 0. Here x − (x² − 5)/(2x) = ½(x + 5/x). From x₀ = 2: x₁ = ½(2 + 5/2) = 2.25, x₂ = ½(2.25 + 5/2.25) = 2.236111…, x₃ = 2.2360679779…. The true value is 2.2360679774….</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-person-skiing"></i> INTERACTIVE · STEP TOWARD THE ROOT</div>
+<div id="newton-lab"></div>
+</section>
+
+<section class="ca-panel" id="speed"><h3>02 · How fast, and when to stop</h3>
+<div class="ca-definition"><strong>The digits double</strong>
+<p>Near a root with f′ ≠ 0, each step roughly <b>doubles</b> the number of correct digits. In practice, stop when two steps in a row agree to the number of digits you want.</p>
+<ol class="ca-steps-list"><li>Write the equation as f(x) = 0. For cos x = x use f(x) = cos x − x.</li><li>Choose x₀ from a graph or a sign change.</li><li>Iterate, and keep all the digits of your calculator between steps.</li><li>Stop when the digits you need no longer change.</li></ol></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="newton-steps"></div>
+</section>
+
+<section class="ca-panel" id="fail"><h3>03 · When it fails</h3>
+<div class="ca-definition"><strong>Three warnings</strong>
+<ul><li><b>f′(xₙ) = 0:</b> the tangent line is horizontal and never crosses the axis. If f′(xₙ) is small, the next guess is far away.</li><li><b>Cycles:</b> for f(x) = x³ − 5x and x₀ = 1, x₁ = −1 and x₂ = 1, forever.</li><li><b>Running away:</b> for f(x) = ∛x every step gives xₙ₊₁ = −2xₙ, so the guesses move away from the root 0.</li></ul>
+<p>The method can also find a root other than the one you wanted. A start close to the root you are looking for is the best protection.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-triangle-exclamation"></i> INTERACTIVE · SEE IT GO WRONG</div>
+<div id="fail-lab"></div>
+</section>
+
+<section class="ca-panel" id="own"><h3>04 · Solve your own equation</h3>
+<p>Type f(x) for the equation f(x) = 0 and a first guess. Try x^3 + x - 1 from 1, e^(-x) - x from 0, or x^2 - 3 from 2.</p>
+<div id="own-lab"></div>
+</section>
+
+<!--GUIDED|Newton's Method|Original problems on Newton's method. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|Newton's Method
+Q: Use one step of Newton's method for f(x) = x³ − 10 with x₀ = 2 to approximate ∛10.
+A: f(2) = −2 and f′(2) = 12, so x₁ = 2 + 2/12 ≈ 2.1667. (The true value is 2.1544….)
+Q: Why does x₀ = 0 not work for f(x) = x² − 5?
+A: f′(0) = 0. The tangent line at (0, −5) is horizontal, so it never meets the x-axis.
+Q: What happens if x₀ is already a root?
+A: f(x₀) = 0, so x₁ = x₀. The method stays there.
+-->

@@ -1,0 +1,39 @@
+<p class="ca-lede">We can differentiate sin x and x³, but what about sin(x³)? It is a <b>composition</b>: first cube, then take the sine. The chain rule says that rates of change multiply: if u changes 3x² times as fast as x, and y changes cos u times as fast as u, then y changes cos u · 3x² times as fast as x.</p>
+<div class="ca-goals"><b>Learning objectives</b> Identify the inside and outside functions of a composition; apply the chain rule in both notations; combine it with the power, trigonometric, product, and quotient rules; use the chain rule with a table of values.</div>
+
+<section class="ca-panel" id="chain"><h3>01 · The chain rule</h3>
+<div class="ca-definition"><strong>Chain rule</strong>
+<p>If h(x) = (f ∘ g)(x) = f(g(x)), with g differentiable at x and f differentiable at g(x), then</p>
+<p class="ca-center"><b>h′(x) = f′(g(x)) · g′(x)</b>: (derivative of the outside, evaluated at the inside) × (derivative of the inside).</p>
+<p>In Leibniz notation, with u = g(x) and y = f(u): <b>dy/dx = (dy/du) · (du/dx)</b>. For example, d/dx sin(x³) = cos(x³) · 3x²; at x = a this is cos(a³) · 3a², exactly what the limit definition gives after multiplying and dividing by x³ − a³.</p></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-link"></i> INTERACTIVE · RATES MULTIPLY</div>
+<div id="chain-lab"></div>
+</section>
+
+<section class="ca-panel" id="patterns"><h3>02 · Common patterns</h3>
+<div class="ca-formula-grid ca-math-labels"><div><b>power of a function</b>d/dx [g(x)]ⁿ = n[g(x)]ⁿ⁻¹ · g′(x)<br>for example (sinⁿx)′ = n sinⁿ⁻¹x · cos x</div><div><b>a multiple inside</b>d/dx g(mx) = m · g′(mx)<br>for example (sin 3x)′ = 3 cos 3x</div><div><b>trig of a function</b>d/dx sin(g(x)) = cos(g(x)) · g′(x), and so on</div><div><b>repeated chain</b>for f(g(k(x))): f′(g(k(x))) · g′(k(x)) · k′(x)</div></div>
+<div class="ca-lab-kicker"><i class="fa-solid fa-shoe-prints"></i> INTERACTIVE · WORKED EXAMPLES</div>
+<div id="chain-steps"></div>
+</section>
+
+<section class="ca-panel" id="table"><h3>03 · The chain rule with a table of values</h3>
+<div class="ca-scroll-x"><table class="ca-data-table"><tr><th>x</th><th>f(x)</th><th>g(x)</th><th>f′(x)</th><th>g′(x)</th></tr><tr><td>1/4</td><td>2</td><td>4/3</td><td>16</td><td>8/5</td></tr><tr><td>0</td><td>−1</td><td>π/6</td><td>4</td><td>1</td></tr><tr><td>2</td><td>0</td><td>3</td><td>0</td><td>5</td></tr></table></div>
+<p>Only values are known, not formulas. Work from the outside in, and look up each value in the table.</p>
+<div class="ca-lab-kicker"><i class="fa-solid fa-table"></i> INTERACTIVE · OUTSIDE IN</div>
+<div id="table-steps"></div>
+</section>
+
+<section class="ca-panel" id="check"><h3>04 · Practice: check your own derivative</h3>
+<p>Try sin(x^3), (x^2 - 3x + 1)^4, or sqrt(1 + cos(x)).</p>
+<div id="chain-check"></div>
+</section>
+
+<!--GUIDED|The Chain Rule|Original problems on the chain rule and tables of values. Open a hint if you need one, check your answers, then try another set.-->
+<!--WRAP|The Chain Rule
+Q: Differentiate sin(x³) and (x² − 3x + 1)⁴.
+A: cos(x³) · 3x², and 4(x² − 3x + 1)³ · (2x − 3).
+Q: With the table, find h′(0) for h(x) = f(sin²(g(x))).
+A: h′(x) = f′(sin²(g(x))) · 2 sin(g(x)) · cos(g(x)) · g′(x). At 0: g(0) = π/6, sin²(π/6) = 1/4, so h′(0) = f′(1/4) · 2(1/2)(√3/2) · 1 = 16 · √3/2 = 8√3.
+Q: Differentiate y = (2x + 1)³(x − 1)².
+A: Product rule with the chain rule on each factor: 6(2x + 1)²(x − 1)² + 2(2x + 1)³(x − 1) = 2(2x + 1)²(x − 1)(5x − 2).
+-->
