@@ -75,3 +75,7 @@ html[data-theme="dark"] .post-back { color:#74d7ae; }
 .post-table th { text-align:left; font-weight:700; color:var(--post-green); padding:8px 14px 8px 0; border-bottom:2px solid var(--post-line); }
 .post-table td { padding:10px 14px 10px 0; border-bottom:1px solid var(--post-line); vertical-align:top; }
 .post-table td:first-child { font-weight:600; }
+.post-part { scroll-margin-top:90px; }
+.post-compare { margin:0 0 1.3em; padding:18px 22px; border-radius:14px; background:var(--post-tint); }
+.post .post-compare p { margin:0 0 .7em; font-size:1.05rem; line-height:1.65; }
+.post .post-compare p:last-child { margin:0; }
