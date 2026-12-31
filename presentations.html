@@ -455,125 +455,24 @@
     /* ===== Floating Abstract Window (page-only) =====
        Sky-blue background
     */
-    body.presentations-page .abstract-float{
-      position: fixed;
-
-    position: fixed;
-    
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    
-      width: min(520px, calc(100vw - 40px));
-      max-width: calc(100vw - 40px);
-      max-height: calc(100vh - 80px);
-    
-      height: auto;              /* key change */
-      overflow-y: auto;          /* scroll only if extremely long */
-    
-      display: none;
-      flex-direction: column;
-    
-      padding: 18px;
-      border-radius: 12px;
-
-      display: none;
-      flex-direction: column;
-
-      border-radius: 14px;
-      border: 1px solid rgba(2, 132, 199, 0.35);
-
-      background:
-        radial-gradient(900px 260px at 18% 0%, rgba(56, 189, 248, 0.40), transparent 58%),
-        radial-gradient(900px 260px at 86% 20%, rgba(125, 211, 252, 0.36), transparent 55%),
-        rgba(186, 230, 253, 0.78);
-
-      backdrop-filter: blur(10px);
-      box-shadow: 0 18px 50px rgba(15,23,42,0.18);
-      z-index: 9999;
-
-      overflow: hidden;
-
-      resize: both;
-      min-width: 260px;
-      min-height: 170px;
-      max-width: calc(100vw - 18px);
-      max-height: calc(100vh - 18px);
-    }
-    html[data-theme="dark"] body.presentations-page .abstract-float{
-      background:
-        radial-gradient(900px 260px at 18% 0%, rgba(56, 189, 248, 0.22), transparent 58%),
-        radial-gradient(900px 260px at 86% 20%, rgba(125, 211, 252, 0.18), transparent 55%),
-        rgba(30, 58, 138, 0.62);
-      border-color: rgba(125, 211, 252, 0.30);
-      box-shadow: 0 22px 60px rgba(0,0,0,0.65);
-    }
-
-    body.presentations-page .abstract-float.is-open{ display: flex; }
-    body.presentations-page .abstract-float.is-min{ height: 44px !important; resize: none; }
-
-    body.presentations-page .abstract-float__bar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(2, 132, 199, 0.25);
-      background: rgba(255,255,255,0.35);
-    }
-    html[data-theme="dark"] body.presentations-page .abstract-float__bar{
-      background: rgba(255,255,255,0.06);
-      border-bottom-color: rgba(125, 211, 252, 0.18);
-    }
-
-    body.presentations-page .abstract-float__title{
-      font-weight: 950;
-      font-size: 0.92rem;
-      line-height: 1.2;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 360px;
-    }
-
-    body.presentations-page .abstract-float__actions{
-      display:flex;
-      gap: 8px;
-      flex: 0 0 auto;
-    }
-
-    body.presentations-page .abstract-float__btn{
-      border: 1px solid rgba(2, 132, 199, 0.22);
-      background: rgba(255,255,255,0.45);
-      border-radius: 10px;
-      padding: 6px 10px;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    body.presentations-page .abstract-float__btn:hover{
-      transform: translateY(-1px);
-      background: rgba(255,255,255,0.65);
-    }
-    html[data-theme="dark"] body.presentations-page .abstract-float__btn{
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(125, 211, 252, 0.18);
-    }
-
-    body.presentations-page .abstract-float__body{
-      padding: 12px 12px 10px;
-      overflow: auto;
-      flex: 1 1 auto;
-    }
-    body.presentations-page .abstract-float__text{
-      font-size: 0.92rem;
-      line-height: 1.55;
-      white-space: pre-wrap;
-    }
-    body.presentations-page .abstract-float__hint{
-      margin-top: 10px;
-      font-size: 0.78rem;
-      opacity: 0.75;
-    }
+    /* Abstract pop-up: same design as on the Research page */
+    .pub-abstract-dialog{width:min(670px,92vw);max-height:88vh;overflow:auto;padding:0;border:1px solid #bfc8d2;border-radius:17px;background:var(--card-bg,#fff);color:var(--text,#27323e);box-shadow:0 24px 85px #0007}
+    .pub-abstract-dialog::backdrop{background:#101c2db8}
+    .pub-abstract-head{background:linear-gradient(120deg,#134b40,#25826c);color:white;padding:24px 56px 23px 25px;position:relative}
+    .pub-abstract-head h2{font-size:1.35rem;line-height:1.35;margin:8px 0}
+    .pub-abstract-head p{margin:4px 0;color:#fff}
+    .pub-abstract-head small{letter-spacing:.12em;font-weight:700}
+    .pub-abstract-close{position:absolute;right:16px;top:13px;border:1px solid #fff9;border-radius:9px;color:white;background:#ffffff22;cursor:pointer;font-size:1.5rem;width:38px;height:38px}
+    .pub-abstract-body{padding:23px 27px;line-height:1.75}
+    .pub-abstract-body{font-size:.9rem}
+    .pub-abstract-head p{font-size:.9rem}
+    .pub-abstract-body h3{margin: 0 0 10px; font-size: 0.82rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; margin-top:0}
+    .pub-abstract-body h3::after{content: ""; display: inline-block; height: 2px; width: 34px; border-radius: 999px; background: linear-gradient(90deg, rgba(37,99,235,0.55), rgba(34,197,94,0.55)); opacity: 0.65; transform: translateY(1px);}
+    html[data-theme="dark"] .pub-abstract-body h3::after{opacity: 0.85;}
+    .pub-abstract-note{font-size:.85rem;opacity:.75}
+    html[data-theme="dark"] .pub-abstract-dialog{background:#111c30;color:#e2e8f0;border-color:#334155}
+    html[data-theme="dark"] .pub-abstract-body h3{color:#cbd5e1}
+    html[data-theme="dark"] .pub-abstract-body a{color:#93c5fd}
 
     /* ===== Presentations toggle text color fix (dark mode) ===== */
     html[data-theme="dark"] body.presentations-page .seg-btn{
@@ -1389,29 +1288,25 @@
 
         </div>
 
+  <!-- ===== Abstract pop-up (one dialog, filled in by the button that opens it) ===== -->
+  <dialog class="pub-abstract-dialog" id="talkAbstractDialog" aria-labelledby="talkAbstractTitle">
+    <div class="pub-abstract-head">
+      <div>
+        <small id="talkAbstractType"></small>
+        <h2 id="talkAbstractTitle"></h2>
+        <p id="talkAbstractMeta"></p>
+      </div>
+      <button type="button" class="pub-abstract-close" aria-label="Close abstract">×</button>
+    </div>
+    <div class="pub-abstract-body">
+      <h3>Abstract</h3>
+      <p id="talkAbstractText"></p>
+    </div>
+  </dialog>
+
         <div class="footer" data-shared-template="footer"></div>
       </section>
     </main>
-  </div>
-
-  <!-- ===== Floating Abstract Window (one-time) ===== -->
-  <div class="abstract-float" id="abstractFloat" aria-hidden="true">
-    <div class="abstract-float__bar">
-      <div class="abstract-float__title" id="abstractFloatTitle">Abstract</div>
-      <div class="abstract-float__actions">
-        <button type="button" class="abstract-float__btn" id="abstractFloatMin" aria-label="Minimize">
-          <i class="fa-solid fa-minus"></i>
-        </button>
-        <button type="button" class="abstract-float__btn" id="abstractFloatClose" aria-label="Close">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-    </div>
-
-    <div class="abstract-float__body">
-      <div class="abstract-float__text" id="abstractFloatText"></div>
-      <div class="abstract-float__hint">Drag the corner to resize.</div>
-    </div>
   </div>
 
   <!-- ================= SCRIPTS ================= -->
@@ -1648,57 +1543,47 @@
       });
     })();
 
-    // ===== Floating Abstract Window logic =====
-    const absFloat = document.getElementById('abstractFloat');
-    const absTitle = document.getElementById('abstractFloatTitle');
-    const absText  = document.getElementById('abstractFloatText');
-    const absClose = document.getElementById('abstractFloatClose');
-    const absMin   = document.getElementById('abstractFloatMin');
+    // ===== Abstract pop-up =====
+    (() => {
+      const dialog = document.getElementById('talkAbstractDialog');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      const closeBtn = dialog.querySelector('.pub-abstract-close');
+      const type = document.getElementById('talkAbstractType');
+      const title = document.getElementById('talkAbstractTitle');
+      const meta = document.getElementById('talkAbstractMeta');
+      const text = document.getElementById('talkAbstractText');
+      const clean = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
 
-    function openAbstract(title, text){
-      if (!absFloat) return;
+      document.querySelectorAll('.abstract-btn').forEach((btn) => {
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.tp-item');
+          const itemTitle = item && item.querySelector('.tp-item-title');
+          const math = window.MathJax && MathJax.typesetPromise;
+          if (math && MathJax.typesetClear) MathJax.typesetClear([title, meta, text]);
 
-      absTitle.textContent = title ? `Abstract — ${title}` : 'Abstract';
-      absText.textContent  = text || '(No abstract provided yet.)';
+          type.textContent = (clean(item && item.querySelector('.type-pill:not(.type-upcoming)')) || 'Talk').toUpperCase();
+          if (itemTitle) title.innerHTML = itemTitle.innerHTML;
+          else title.textContent = btn.dataset.title || 'Abstract';
+          meta.innerHTML = '';
+          const venue = item && item.querySelector('.tp-item-meta span');
+          if (venue) {
+            meta.innerHTML = venue.innerHTML;
+            // Plain text in the green header instead of links
+            meta.querySelectorAll('a').forEach((a) => a.replaceWith(...a.childNodes));
+          }
+          text.textContent = btn.dataset.abstract || '(No abstract provided yet.)';
 
-      absFloat.classList.add('is-open');
-      absFloat.classList.remove('is-min');
-      absFloat.setAttribute('aria-hidden', 'false');
+          dialog.showModal();
+          closeBtn.focus(); // otherwise math in the title takes the focus ring
+          dialog.scrollTop = 0;
+          if (math) MathJax.typesetPromise([title, meta, text]).catch(() => {});
+        });
+      });
 
-      // Make MathJax render LaTeX inside dynamically-inserted abstracts
-      if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise([absText]).catch(() => {});
-      }
-    }
-
-    function closeAbstract(){
-      if (!absFloat) return;
-      absFloat.classList.remove('is-open');
-      absFloat.classList.remove('is-min');
-      absFloat.setAttribute('aria-hidden', 'true');
-    }
-
-    function toggleMinimize(){
-      if (!absFloat) return;
-      absFloat.classList.toggle('is-min');
-    }
-
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.abstract-btn');
-      if (!btn) return;
-
-      const t = btn.getAttribute('data-title') || 'Abstract';
-      const a = btn.getAttribute('data-abstract') || '';
-      openAbstract(t, a);
-    });
-
-    if (absClose) absClose.addEventListener('click', closeAbstract);
-    if (absMin) absMin.addEventListener('click', toggleMinimize);
-
-    // ESC to close
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAbstract();
-    });
+      closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    })();
   </script>
 </body>
 </html>
